@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<robot name="robco_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="src/install/robco_description/share/robco_description/urdf/robco_modules.xacro"/>
+  <xacro:include filename="src/install/robco_description/share/robco_description/urdf/robco.ros2_control.xacro"/>
+
+  <!-- Module type IDs: 304, 8008, 301, 8008, 318, 8007, 300, 8007, 300, 8000, 8, 8007, 300, 8007, 300, 8007, 1002 -->
+  <xacro:robco_module_0304 name="joint0" next="link0" />
+  <xacro:robco_module_8008 name="link0" next="joint1" />
+  <xacro:robco_module_0301 name="joint1" next="link1" />
+  <xacro:robco_module_8008 name="link1" next="link2" />
+  <xacro:robco_module_0318 name="link2" next="link3" />
+  <xacro:robco_module_8007 name="link3" next="joint2" />
+  <xacro:robco_module_0300 name="joint2" next="link4" />
+  <xacro:robco_module_8007 name="link4" next="joint3" />
+  <xacro:robco_module_0300 name="joint3" next="link5" />
+  <xacro:robco_module_8000 name="link5" next="link6" />
+  <xacro:robco_module_0008 name="link6" next="link7" />
+  <xacro:robco_module_8007 name="link7" next="joint4" />
+  <xacro:robco_module_0300 name="joint4" next="link8" />
+  <xacro:robco_module_8007 name="link8" next="joint5" />
+  <xacro:robco_module_0300 name="joint5" next="link9" />
+  <xacro:robco_module_8007 name="link9" next="tool" />
+  <xacro:robco_module_1002 name="tool" />
+
+  <!-- ros2_control setup for joints defined above -->
+  <ros2_control name="RobcoRobot" type="system">
+    <hardware>
+      <plugin>robco_hardware/RobcoHardware</plugin>
+      <param name="joint_states_topic">robco_joint_states</param>
+      <param name="joint_commands_topic">robco_joint_commands</param>
+    </hardware>
+    <xacro:robco_ros2_control_joint joint_name="joint0" />
+    <xacro:robco_ros2_control_joint joint_name="joint1" />
+    <xacro:robco_ros2_control_joint joint_name="joint2" />
+    <xacro:robco_ros2_control_joint joint_name="joint3" />
+    <xacro:robco_ros2_control_joint joint_name="joint4" />
+    <xacro:robco_ros2_control_joint joint_name="joint5" />
+  </ros2_control>
+</robot>
